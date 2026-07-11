@@ -24,10 +24,8 @@ struct MainTabView: View {
                     Label("發布", systemImage: "plus.circle.fill")
                 }
             
-            // 個人主頁（暫時佔位）
-            Text("個人主頁")
-                .font(.title)
-                .foregroundColor(.gray)
+            // 個人主頁
+            ProfileView()
                 .tabItem {
                     Label("我的", systemImage: "person.fill")
                 }

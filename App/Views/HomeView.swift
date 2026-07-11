@@ -9,21 +9,86 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject var dataManager: DataManager
+    @State private var selectedCategory: Int? = nil
+    
+    // 計算過濾後的列表
+    private var filteredListings: [ListingItem] {
+        if let category = selectedCategory {
+            return dataManager.listings.filter { $0.category == category }
+        }
+        return dataManager.listings
+    }
     
     var body: some View {
         NavigationView {
-            ScrollView {
-                VStack(spacing: 16) {
-                    ForEach(dataManager.listings) { item in
-                        ListingCardView(item: item)
+            VStack(spacing: 0) {
+                // 分類篩選按鈕
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        CategoryFilterButton(
+                            title: "全部",
+                            isSelected: selectedCategory == nil,
+                            action: { selectedCategory = nil }
+                        )
+                        
+                        CategoryFilterButton(
+                            title: "租借",
+                            isSelected: selectedCategory == 0,
+                            action: { selectedCategory = 0 }
+                        )
+                        
+                        CategoryFilterButton(
+                            title: "幫手",
+                            isSelected: selectedCategory == 1,
+                            action: { selectedCategory = 1 }
+                        )
+                        
+                        CategoryFilterButton(
+                            title: "物物交換",
+                            isSelected: selectedCategory == 2,
+                            action: { selectedCategory = 2 }
+                        )
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 20)
+                .background(Color.white)
+                
+                Divider()
+                
+                // 貼文列表
+                ScrollView {
+                    VStack(spacing: 16) {
+                        ForEach(filteredListings) { item in
+                            ListingCardView(item: item)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 20)
+                }
+                .background(Color(hex: "#F8F9FA")) // 極淺灰背景
             }
-            .background(Color(hex: "#F8F9FA")) // 極淺灰背景
             .navigationTitle("鄰里互助")
             .navigationBarTitleDisplayMode(.large)
+        }
+    }
+}
+
+// MARK: - 分類篩選按鈕
+struct CategoryFilterButton: View {
+    let title: String
+    let isSelected: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 14, weight: isSelected ? .semibold : .regular))
+                .foregroundColor(isSelected ? .white : Color(hex: "#3CAEA3"))
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(isSelected ? Color(hex: "#3CAEA3") : Color(hex: "#3CAEA3").opacity(0.1))
+                .cornerRadius(20)
         }
     }
 }
