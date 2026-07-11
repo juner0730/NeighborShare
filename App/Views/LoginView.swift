@@ -89,7 +89,7 @@ struct LoginView: View {
                         .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
                     }
                     
-                    // 登入按鈕
+                    // 登入按鈕（湖水藍主色調）
                     Button(action: handleLogin) {
                         Text("登入")
                             .font(.system(size: 18, weight: .semibold))
@@ -99,7 +99,7 @@ struct LoginView: View {
                             .background(
                                 LinearGradient(
                                     gradient: Gradient(colors: [
-                                        Color(hex: "#3CAEA3"),
+                                        Color(hex: "#3CAEA3"),  // 湖水藍
                                         Color(hex: "#85D1A0")
                                     ]),
                                     startPoint: .leading,
@@ -109,8 +109,6 @@ struct LoginView: View {
                             .cornerRadius(12)
                             .shadow(color: Color(hex: "#3CAEA3").opacity(0.3), radius: 8, x: 0, y: 4)
                     }
-                    .disabled(!isFormValid)
-                    .opacity(isFormValid ? 1.0 : 0.6)
                     
                     // 註冊提示
                     HStack {
@@ -141,21 +139,10 @@ struct LoginView: View {
     
     // MARK: - Private Methods
     
-    private var isFormValid: Bool {
-        !email.isEmpty && !password.isEmpty && email.contains("@")
-    }
-    
     private func handleLogin() {
-        // 簡單驗證
-        guard isFormValid else {
-            errorMessage = "請填寫正確的電子郵件和密碼"
-            showError = true
-            return
-        }
-        
-        // 執行登入
+        // 執行登入（目前為測試版本）
         withAnimation {
-            authManager.login(email: email, password: password)
+            authManager.login()
         }
     }
 }

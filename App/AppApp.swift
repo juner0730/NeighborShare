@@ -6,15 +6,27 @@
 //
 
 import SwiftUI
+import FirebaseCore
 
 @main
 struct DemoApp: App {
     @StateObject var dataManager = DataManager()
+    @StateObject var authManager = AuthManager()
+    
+    init() {
+        FirebaseApp.configure()
+    }
     
     var body: some Scene {
         WindowGroup {
-            MainTabView()
-                .environmentObject(dataManager)
+            if authManager.isAuthenticated {
+                MainTabView()
+                    .environmentObject(dataManager)
+                    .environmentObject(authManager)
+            } else {
+                LoginView()
+                    .environmentObject(authManager)
+            }
         }
     }
 }
