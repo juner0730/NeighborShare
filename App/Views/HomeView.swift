@@ -22,37 +22,56 @@ struct HomeView: View {
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
-                // 分類篩選按鈕
+                // 分類篩選按鈕（現代化風格）
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
+                    HStack(spacing: 10) {
                         CategoryFilterButton(
                             title: "全部",
                             isSelected: selectedCategory == nil,
-                            action: { selectedCategory = nil }
+                            action: { 
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                    selectedCategory = nil
+                                }
+                            }
                         )
                         
                         CategoryFilterButton(
                             title: "租借",
                             isSelected: selectedCategory == 0,
-                            action: { selectedCategory = 0 }
+                            action: { 
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                    selectedCategory = 0
+                                }
+                            }
                         )
                         
                         CategoryFilterButton(
                             title: "幫手",
                             isSelected: selectedCategory == 1,
-                            action: { selectedCategory = 1 }
+                            action: { 
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                    selectedCategory = 1
+                                }
+                            }
                         )
                         
                         CategoryFilterButton(
                             title: "物物交換",
                             isSelected: selectedCategory == 2,
-                            action: { selectedCategory = 2 }
+                            action: { 
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                    selectedCategory = 2
+                                }
+                            }
                         )
                     }
                     .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 14)
                 }
-                .background(Color.white)
+                .background(
+                    Color.white
+                        .shadow(color: Color.black.opacity(0.03), radius: 2, x: 0, y: 1)
+                )
                 
                 Divider()
                 
@@ -74,7 +93,7 @@ struct HomeView: View {
     }
 }
 
-// MARK: - 分類篩選按鈕
+// MARK: - 分類篩選按鈕（現代化風格）
 struct CategoryFilterButton: View {
     let title: String
     let isSelected: Bool
@@ -83,13 +102,20 @@ struct CategoryFilterButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14, weight: isSelected ? .semibold : .regular))
-                .foregroundColor(isSelected ? .white : Color(hex: "#3CAEA3"))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(isSelected ? Color(hex: "#3CAEA3") : Color(hex: "#3CAEA3").opacity(0.1))
-                .cornerRadius(20)
+                .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
+                .foregroundColor(isSelected ? .white : Color(hex: "#4A4A4A"))
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(isSelected ? Color(hex: "#3CAEA3") : Color(hex: "#F0F0F0"))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(isSelected ? Color(hex: "#3CAEA3") : Color.clear, lineWidth: 1.5)
+                )
         }
+        .animation(.easeInOut(duration: 0.2), value: isSelected)
     }
 }
 
