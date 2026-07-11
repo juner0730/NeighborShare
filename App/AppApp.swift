@@ -1,17 +1,20 @@
 //
-//  AppApp.swift
+//  DemoApp.swift
 //  App
 //
-//  Created by Ooi Chuan Yi on 11/07/2026.
+//  SwiftUI App 進入點
 //
 
 import SwiftUI
 
 @main
-struct AppApp: App {
+struct DemoApp: App {
+    @StateObject var dataManager = DataManager()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
+                .environmentObject(dataManager)
         }
     }
 }
