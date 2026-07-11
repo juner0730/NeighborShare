@@ -10,18 +10,37 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var selectedCategory: Int? = nil
+    @State private var searchText: String = ""
     
     // 計算過濾後的列表
     private var filteredListings: [ListingItem] {
+        var listings = dataManager.listings
+        
+        // 先按分類篩選
         if let category = selectedCategory {
-            return dataManager.listings.filter { $0.category == category }
+            listings = listings.filter { $0.category == category }
         }
-        return dataManager.listings
+        
+        // 再按搜尋文字篩選
+        if !searchText.isEmpty {
+            listings = listings.filter { 
+                $0.title.localizedCaseInsensitiveContains(searchText) ||
+                $0.description.localizedCaseInsensitiveContains(searchText) ||
+                $0.authorName.localizedCaseInsensitiveContains(searchText)
+            }
+        }
+        
+        return listings
     }
     
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
+                // 搜尋列
+                SearchBar(text: $searchText)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                
                 // 分類篩選按鈕（現代化風格）
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
@@ -87,7 +106,7 @@ struct HomeView: View {
                 }
                 .background(Color(hex: "#F8F9FA")) // 極淺灰背景
             }
-            .navigationTitle("鄰里互助")
+            .navigationTitle("搜尋")
             .navigationBarTitleDisplayMode(.large)
         }
     }
@@ -268,6 +287,33 @@ struct RoundedCorner: Shape {
             cornerRadii: CGSize(width: radius, height: radius)
         )
         return Path(path.cgPath)
+    }
+}
+
+// MARK: - 搜尋列
+struct SearchBar: View {
+    @Binding var text: String
+    
+    var body: some View {
+        HStack {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(.gray)
+            
+            TextField("搜尋貼文、用戶...", text: $text)
+                .textFieldStyle(PlainTextFieldStyle())
+            
+            if !text.isEmpty {
+                Button(action: {
+                    text = ""
+                }) {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundColor(.gray)
+                }
+            }
+        }
+        .padding(12)
+        .background(Color(hex: "#F0F0F0"))
+        .cornerRadius(12)
     }
 }
 

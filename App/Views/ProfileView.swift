@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @EnvironmentObject var dataManager: DataManager
+    @EnvironmentObject var authManager: AuthManager
     
     // 模擬當前用戶資訊
     private let currentUserName = "王小明"
@@ -119,6 +120,17 @@ struct ProfileView: View {
                             Image(systemName: "envelope")
                                 .foregroundColor(Color(hex: "#3CAEA3"))
                             Text("聯絡客服")
+                        }
+                    }
+                    
+                    Button(action: {
+                        authManager.logout()
+                    }) {
+                        HStack {
+                            Image(systemName: "arrow.right.square")
+                                .foregroundColor(.red)
+                            Text("登出")
+                                .foregroundColor(.red)
                         }
                     }
                 }

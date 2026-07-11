@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MainTabView: View {
     @EnvironmentObject var dataManager: DataManager
+    @EnvironmentObject var authManager: AuthManager
     @State private var selectedTab = 0
     
     var body: some View {
@@ -19,8 +20,10 @@ struct MainTabView: View {
                 case 0:
                     HomeView()
                 case 1:
-                    PostView()
+                    ChatView()
                 case 2:
+                    PostView()
+                case 3:
                     ProfileView()
                 default:
                     HomeView()
@@ -43,12 +46,22 @@ struct FloatingTabBar: View {
     
     var body: some View {
         HStack(spacing: 0) {
-            // 首頁按鈕
+            // 首頁（搜尋）按鈕
             TabBarButton(
-                icon: "house.fill",
-                title: "首頁",
+                icon: "magnifyingglass",
+                title: "搜尋",
                 isSelected: selectedTab == 0,
                 action: { selectedTab = 0 }
+            )
+            
+            Spacer()
+            
+            // 聊天按鈕
+            TabBarButton(
+                icon: "message.fill",
+                title: "聊天",
+                isSelected: selectedTab == 1,
+                action: { selectedTab = 1 }
             )
             
             Spacer()
@@ -57,8 +70,8 @@ struct FloatingTabBar: View {
             TabBarButton(
                 icon: "plus.circle.fill",
                 title: "發布",
-                isSelected: selectedTab == 1,
-                action: { selectedTab = 1 }
+                isSelected: selectedTab == 2,
+                action: { selectedTab = 2 }
             )
             
             Spacer()
@@ -67,11 +80,11 @@ struct FloatingTabBar: View {
             TabBarButton(
                 icon: "person.fill",
                 title: "我的",
-                isSelected: selectedTab == 2,
-                action: { selectedTab = 2 }
+                isSelected: selectedTab == 3,
+                action: { selectedTab = 3 }
             )
         }
-        .padding(.horizontal, 30)
+        .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .background(
             RoundedRectangle(cornerRadius: 25)
