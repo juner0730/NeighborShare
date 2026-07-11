@@ -10,10 +10,10 @@ import SwiftUI
 import FirebaseFirestore
 
 // MARK: - 貼文狀態
-enum ItemStatus: String, Codable {
-    case available = "available"
-    case processing = "processing"
-    case completed = "completed"
+enum ItemStatus: Int, Codable {
+    case available = 0      // 可用
+    case processing = 1     // 處理中
+    case completed = 2      // 已完成
     
     var displayName: String {
         switch self {
@@ -83,7 +83,7 @@ struct ListingItem: Identifiable, Codable {
             "authorName": authorName,
             "category": category,
             "price": price,
-            "status": status.rawValue,
+            "status": status.rawValue,  // Int 類型
             "createdAt": Timestamp(date: createdAt)
         ]
         
@@ -114,8 +114,8 @@ struct ListingItem: Identifiable, Codable {
             itemID = UUID()
         }
         
-        let statusString = data["status"] as? String ?? "available"
-        let status = ItemStatus(rawValue: statusString) ?? .available
+        let statusInt = data["status"] as? Int ?? 0
+        let status = ItemStatus(rawValue: statusInt) ?? .available
         
         let createdAt: Date
         if let timestamp = data["createdAt"] as? Timestamp {
