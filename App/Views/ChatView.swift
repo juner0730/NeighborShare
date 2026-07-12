@@ -9,12 +9,12 @@ import SwiftUI
 
 struct ChatView: View {
     @EnvironmentObject var authManager: AuthManager
-    @State private var conversations: [Conversation] = []
+    @StateObject private var chatManager = ChatManager()
     
     var body: some View {
         NavigationView {
             VStack {
-                if conversations.isEmpty {
+                if chatManager.conversations.isEmpty {
                     // 空狀態
                     VStack(spacing: 20) {
                         Image(systemName: "message.circle.fill")
@@ -33,8 +33,11 @@ struct ChatView: View {
                 } else {
                     // 對話列表
                     List {
-                        ForEach(conversations) { conversation in
-                            NavigationLink(destination: ChatDetailView(conversation: conversation)) {
+                        ForEach(chatManager.conversations) { conversation in
+                            NavigationLink(destination: ChatDetailView(
+                                conversation: conversation,
+                                chatManager: chatManager
+                            )) {
                                 ConversationRow(conversation: conversation)
                             }
                         }
@@ -46,42 +49,9 @@ struct ChatView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar(.hidden, for: .tabBar)
             .onAppear {
-                loadConversations()
+                chatManager.fetchConversations()
             }
         }
-    }
-    
-    private func loadConversations() {
-        // 載入假資料（實際應從 Firebase 讀取）
-        conversations = [
-            Conversation(
-                id: UUID(),
-                chatId: UUID().uuidString,
-                userName: "科技阿宅",
-                lastMessage: "MacBook 還可以租嗎？",
-                timestamp: Date().addingTimeInterval(-3600),
-                unreadCount: 2,
-                userAvatar: "person.circle.fill"
-            ),
-            Conversation(
-                id: UUID(),
-                chatId: UUID().uuidString,
-                userName: "小美",
-                lastMessage: "謝謝你的幫忙！",
-                timestamp: Date().addingTimeInterval(-7200),
-                unreadCount: 0,
-                userAvatar: "person.circle.fill"
-            ),
-            Conversation(
-                id: UUID(),
-                chatId: UUID().uuidString,
-                userName: "咖啡愛好者",
-                lastMessage: "我有一台膠囊咖啡機可以交換",
-                timestamp: Date().addingTimeInterval(-86400),
-                unreadCount: 1,
-                userAvatar: "person.circle.fill"
-            )
-        ]
     }
 }
 
@@ -164,20 +134,35 @@ struct ConversationRow: View {
 // MARK: - 聊天詳細頁面
 struct ChatDetailView: View {
     let conversation: Conversation
+    @ObservedObject var chatManager: ChatManager
     @State private var messageText: String = ""
-    @State private var messages: [ChatMessage] = []
     @FocusState private var isInputFocused: Bool
+    
+    private var messages: [ChatMessage] {
+        chatManager.messages[conversation.chatId] ?? []
+    }
     
     var body: some View {
         VStack(spacing: 0) {
             // 訊息列表
-            ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(messages) { message in
-                        ChatBubble(message: message)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 12) {
+                        ForEach(messages) { message in
+                            ChatBubble(message: message)
+                                .id(message.id)
+                        }
+                    }
+                    .padding()
+                }
+                .onChange(of: messages.count) { oldValue, newValue in
+                    // 當有新訊息時，自動滾動到底部
+                    if let lastMessage = messages.last {
+                        withAnimation {
+                            proxy.scrollTo(lastMessage.id, anchor: .bottom)
+                        }
                     }
                 }
-                .padding()
             }
             
             Divider()
@@ -209,32 +194,27 @@ struct ChatDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
         .onAppear {
-            loadMessages()
+            // 開始監聽訊息
+            chatManager.listenForMessages(chatId: conversation.chatId)
+            // 標記為已讀
+            chatManager.markAsRead(chatId: conversation.chatId)
         }
-    }
-    
-    private func loadMessages() {
-        // 載入假資料
-        messages = [
-            ChatMessage(id: UUID(), text: "你好！我對你的 MacBook 有興趣", isFromCurrentUser: true, timestamp: Date().addingTimeInterval(-7200), senderId: "currentUser"),
-            ChatMessage(id: UUID(), text: "你好！歡迎詢問，有什麼想了解的嗎？", isFromCurrentUser: false, timestamp: Date().addingTimeInterval(-7100), senderId: "otherUser"),
-            ChatMessage(id: UUID(), text: "請問可以租多久？", isFromCurrentUser: true, timestamp: Date().addingTimeInterval(-7000), senderId: "currentUser"),
-            ChatMessage(id: UUID(), text: "短租長租都可以，我們可以討論", isFromCurrentUser: false, timestamp: Date().addingTimeInterval(-6900), senderId: "otherUser")
-        ]
+        .onDisappear {
+            // 停止監聽以節省資源
+            chatManager.stopListeningToMessages(chatId: conversation.chatId)
+        }
     }
     
     private func sendMessage() {
         guard !messageText.isEmpty else { return }
         
-        let newMessage = ChatMessage(
-            id: UUID(),
+        // 發送訊息到 Firebase
+        chatManager.sendMessage(
             text: messageText,
-            isFromCurrentUser: true,
-            timestamp: Date(),
-            senderId: "currentUser"
+            to: "", // 對方的 userId，應從 conversation 中獲取
+            chatId: conversation.chatId
         )
         
-        messages.append(newMessage)
         messageText = ""
     }
 }
