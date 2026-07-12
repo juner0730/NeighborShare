@@ -56,6 +56,7 @@ struct ChatView: View {
         conversations = [
             Conversation(
                 id: UUID(),
+                chatId: UUID().uuidString,
                 userName: "科技阿宅",
                 lastMessage: "MacBook 還可以租嗎？",
                 timestamp: Date().addingTimeInterval(-3600),
@@ -64,6 +65,7 @@ struct ChatView: View {
             ),
             Conversation(
                 id: UUID(),
+                chatId: UUID().uuidString,
                 userName: "小美",
                 lastMessage: "謝謝你的幫忙！",
                 timestamp: Date().addingTimeInterval(-7200),
@@ -72,6 +74,7 @@ struct ChatView: View {
             ),
             Conversation(
                 id: UUID(),
+                chatId: UUID().uuidString,
                 userName: "咖啡愛好者",
                 lastMessage: "我有一台膠囊咖啡機可以交換",
                 timestamp: Date().addingTimeInterval(-86400),
@@ -85,6 +88,7 @@ struct ChatView: View {
 // MARK: - 對話模型
 struct Conversation: Identifiable {
     let id: UUID
+    let chatId: String
     let userName: String
     let lastMessage: String
     let timestamp: Date
@@ -212,10 +216,10 @@ struct ChatDetailView: View {
     private func loadMessages() {
         // 載入假資料
         messages = [
-            ChatMessage(id: UUID(), text: "你好！我對你的 MacBook 有興趣", isFromCurrentUser: true, timestamp: Date().addingTimeInterval(-7200)),
-            ChatMessage(id: UUID(), text: "你好！歡迎詢問，有什麼想了解的嗎？", isFromCurrentUser: false, timestamp: Date().addingTimeInterval(-7100)),
-            ChatMessage(id: UUID(), text: "請問可以租多久？", isFromCurrentUser: true, timestamp: Date().addingTimeInterval(-7000)),
-            ChatMessage(id: UUID(), text: "短租長租都可以，我們可以討論", isFromCurrentUser: false, timestamp: Date().addingTimeInterval(-6900))
+            ChatMessage(id: UUID(), text: "你好！我對你的 MacBook 有興趣", isFromCurrentUser: true, timestamp: Date().addingTimeInterval(-7200), senderId: "currentUser"),
+            ChatMessage(id: UUID(), text: "你好！歡迎詢問，有什麼想了解的嗎？", isFromCurrentUser: false, timestamp: Date().addingTimeInterval(-7100), senderId: "otherUser"),
+            ChatMessage(id: UUID(), text: "請問可以租多久？", isFromCurrentUser: true, timestamp: Date().addingTimeInterval(-7000), senderId: "currentUser"),
+            ChatMessage(id: UUID(), text: "短租長租都可以，我們可以討論", isFromCurrentUser: false, timestamp: Date().addingTimeInterval(-6900), senderId: "otherUser")
         ]
     }
     
@@ -226,7 +230,8 @@ struct ChatDetailView: View {
             id: UUID(),
             text: messageText,
             isFromCurrentUser: true,
-            timestamp: Date()
+            timestamp: Date(),
+            senderId: "currentUser"
         )
         
         messages.append(newMessage)
@@ -240,6 +245,7 @@ struct ChatMessage: Identifiable {
     let text: String
     let isFromCurrentUser: Bool
     let timestamp: Date
+    let senderId: String
 }
 
 // MARK: - 聊天氣泡
