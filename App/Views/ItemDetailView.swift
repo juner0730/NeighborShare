@@ -10,6 +10,7 @@ import SwiftUI
 struct ItemDetailView: View {
     let item: ListingItem
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var dataManager: DataManager
     @State private var selectedDate = Date()
     @State private var showDatePicker = false
     @State private var showExchangeSheet = false
@@ -89,8 +90,11 @@ struct ItemDetailView: View {
         }
         .sheet(isPresented: $showExchangeSheet) {
             ExchangeSelectionView(targetItem: item, onConfirm: {
+                // 更新物件狀態為處理中
+                dataManager.updateItemStatus(itemId: item.id.uuidString, newStatus: .processing)
                 showSuccessAlert = true
             })
+            .environmentObject(dataManager)
         }
         .alert("操作成功！", isPresented: $showSuccessAlert) {
             Button("確定", role: .cancel) {}
@@ -330,7 +334,7 @@ struct ItemDetailView: View {
             }
             
             // 送出預約按鈕
-            Button(action: { showSuccessAlert = true }) {
+            Button(action: handleRentalBooking) {
                 HStack {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 20, weight: .semibold))
@@ -390,7 +394,7 @@ struct ItemDetailView: View {
             .padding(.horizontal, 20)
             
             // 接受任務按鈕
-            Button(action: { showSuccessAlert = true }) {
+            Button(action: handleAcceptTask) {
                 HStack {
                     Image(systemName: "hand.raised.fill")
                         .font(.system(size: 20, weight: .semibold))
@@ -513,6 +517,24 @@ struct ItemDetailView: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy/MM/dd"
         return formatter
+    }
+    
+    // MARK: - 處理租借預約
+    private func handleRentalBooking() {
+        // 更新物件狀態為處理中
+        dataManager.updateItemStatus(itemId: item.id.uuidString, newStatus: .processing)
+        
+        // 顯示成功提示
+        showSuccessAlert = true
+    }
+    
+    // MARK: - 處理接受任務
+    private func handleAcceptTask() {
+        // 更新物件狀態為處理中
+        dataManager.updateItemStatus(itemId: item.id.uuidString, newStatus: .processing)
+        
+        // 顯示成功提示
+        showSuccessAlert = true
     }
 }
 

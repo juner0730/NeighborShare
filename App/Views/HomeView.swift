@@ -92,7 +92,8 @@ struct HomeView: View {
                     // 貼文列表
                     LazyVStack(spacing: 20) {
                         ForEach(filteredListings) { item in
-                            NavigationLink(destination: ItemDetailView(item: item)) {
+                            NavigationLink(destination: ItemDetailView(item: item)
+                                .environmentObject(dataManager)) {
                                 ListingCardView(item: item)
                             }
                             .buttonStyle(PlainButtonStyle())

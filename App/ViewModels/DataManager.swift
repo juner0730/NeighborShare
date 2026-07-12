@@ -101,4 +101,17 @@ class DataManager: ObservableObject {
             }
         }
     }
+    
+    /// 更新物件狀態（使用 itemId 字串）
+    func updateItemStatus(itemId: String, newStatus: ItemStatus) {
+        db.collection("listings").document(itemId).updateData([
+            "status": newStatus.rawValue
+        ]) { error in
+            if let error = error {
+                print("❌ Error updating item status: \(error.localizedDescription)")
+            } else {
+                print("✅ Successfully updated item \(itemId) to status: \(newStatus.displayName)")
+            }
+        }
+    }
 }
