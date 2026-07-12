@@ -3,63 +3,102 @@
 //  App
 //
 //  全局資料管理器 - MVVM 架構的 ViewModel 層
+//  使用 Firebase Firestore 進行即時資料同步
 //
 
 import Foundation
 import SwiftUI
 import Combine
+import FirebaseFirestore
 
 class DataManager: ObservableObject {
     @Published var listings: [ListingItem] = []
     
+    private let db = Firestore.firestore()
+    private var listingsListener: ListenerRegistration?
+    
     init() {
-        loadMockData()
+        fetchListings()
+    }
+    
+    deinit {
+        listingsListener?.remove()
     }
     
     // MARK: - Public Methods
     
-    /// 新增貼文
+    /// 監聽 Firestore 中的 listings 集合，即時更新資料
+    func fetchListings() {
+        listingsListener = db.collection("listings")
+            .order(by: "createdAt", descending: true)
+            .addSnapshotListener { [weak self] querySnapshot, error in
+                guard let self = self else { return }
+                
+                if let error = error {
+                    print("❌ Error fetching listings: \(error.localizedDescription)")
+                    return
+                }
+                
+                guard let documents = querySnapshot?.documents else {
+                    print("⚠️ No documents found")
+                    return
+                }
+                
+                self.listings = documents.compactMap { document -> ListingItem? in
+                    do {
+                        let item = try ListingItem.fromDictionary(
+                            document.data(),
+                            id: document.documentID
+                        )
+                        return item
+                    } catch {
+                        print("❌ Error decoding listing: \(error.localizedDescription)")
+                        return nil
+                    }
+                }
+                
+                print("✅ Successfully fetched \(self.listings.count) listings")
+            }
+    }
+    
+    /// 新增貼文到 Firestore
     func addPost(item: ListingItem) {
-        listings.append(item)
+        do {
+            let data = try item.toDictionary()
+            
+            db.collection("listings").document(item.id.uuidString).setData(data) { error in
+                if let error = error {
+                    print("❌ Error adding post: \(error.localizedDescription)")
+                } else {
+                    print("✅ Successfully added post: \(item.title)")
+                }
+            }
+        } catch {
+            print("❌ Error converting item to dictionary: \(error.localizedDescription)")
+        }
     }
     
     /// 刪除貼文
     func deletePost(id: UUID) {
-        listings.removeAll { $0.id == id }
+        db.collection("listings").document(id.uuidString).delete { error in
+            if let error = error {
+                print("❌ Error deleting post: \(error.localizedDescription)")
+            } else {
+                print("✅ Successfully deleted post")
+            }
+        }
     }
     
-    // MARK: - Private Methods
-    
-    /// 載入假資料（用於測試與開發）
-    private func loadMockData() {
-        listings = [
-            // 租借類別
-            ListingItem(
-                title: "MacBook Pro 16吋 出租",
-                description: "2023年款 M3 Pro 晶片，適合影片剪輯、程式開發。配件齊全，狀況良好。短租、長租皆可討論，歡迎面交確認機況。",
-                authorName: "科技阿宅",
-                category: 0,
-                price: 800,
-                deposit: 5000
-            ),
-            
-            // 幫手類別
-            ListingItem(
-                title: "搬家小幫手徵求中",
-                description: "下週六需要搬家到新北市，物品不多但有些重物需要協助。預計3-4小時完成，提供午餐和車馬費，地點近捷運站。",
-                authorName: "小美",
-                category: 1,
-                price: 500
-            ),
-            
-            // 物物交換類別
-            ListingItem(
-                title: "全新藍芽耳機換咖啡機",
-                description: "Sony WH-1000XM5 全新未拆封（朋友送的重複禮物），想換一台膠囊咖啡機或手沖咖啡器具組。可約面交確認品項，誠可議。",
-                authorName: "咖啡愛好者",
-                category: 2,
-                price: 0
-            )
-        ]
+    /// 更新貼文狀態
+    func updatePostStatus(id: UUID, status: ItemStatus) {
+        db.collection("listings").document(id.uuidString).updateData([
+            "status": status.rawValue
+        ]) { error in
+            if let error = error {
+                print("❌ Error updating post status: \(error.localizedDescription)")
+            } else {
+                print("✅ Successfully updated post status to \(status.displayName)")
+            }
+        }
     }
 }
