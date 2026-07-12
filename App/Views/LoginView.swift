@@ -37,11 +37,11 @@ struct LoginView: View {
                         .font(.system(size: 80))
                         .foregroundColor(Color(hex: "#3CAEA3"))
                     
-                    Text("鄰里互助平台")
+                    Text("邻宝")
                         .font(.system(size: 32, weight: .bold))
                         .foregroundColor(.primary)
                     
-                    Text("連結社區，分享資源")
+                    Text("请开始分享您的资源吧！")
                         .font(.system(size: 16))
                         .foregroundColor(.secondary)
                 }
