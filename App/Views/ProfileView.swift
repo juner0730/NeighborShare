@@ -10,6 +10,8 @@ import SwiftUI
 struct ProfileView: View {
     @EnvironmentObject var dataManager: DataManager
     @EnvironmentObject var authManager: AuthManager
+    @State private var showSettings = false
+    @State private var showNotifications = false
     
     // 模擬當前用戶資訊
     private let currentUserName = "王小明"
@@ -137,6 +139,37 @@ struct ProfileView: View {
             }
             .navigationTitle("個人主頁")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button(action: { showSettings = true }) {
+                        Image(systemName: "gearshape.fill")
+                            .font(.system(size: 20))
+                            .foregroundColor(Color(hex: "#3CAEA3"))
+                    }
+                }
+                
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: { showNotifications = true }) {
+                        ZStack(alignment: .topTrailing) {
+                            Image(systemName: "bell.fill")
+                                .font(.system(size: 20))
+                                .foregroundColor(Color(hex: "#3CAEA3"))
+                            
+                            // 未讀通知小紅點
+                            Circle()
+                                .fill(Color.red)
+                                .frame(width: 8, height: 8)
+                                .offset(x: 4, y: -4)
+                        }
+                    }
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
+            .sheet(isPresented: $showNotifications) {
+                NotificationView()
+            }
         }
     }
 }
