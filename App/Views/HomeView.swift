@@ -35,79 +35,79 @@ struct HomeView: View {
     
     var body: some View {
         NavigationView {
-            VStack(spacing: 0) {
-                // 搜尋列
-                SearchBar(text: $searchText)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                
-                // 分類篩選按鈕（現代化風格）
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        CategoryFilterButton(
-                            title: "全部",
-                            isSelected: selectedCategory == nil,
-                            action: { 
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                    selectedCategory = nil
+            ScrollView {
+                VStack(spacing: 0) {
+                    // 分類篩選按鈕（現代化風格）
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            CategoryFilterButton(
+                                title: "全部",
+                                icon: "square.grid.2x2",
+                                isSelected: selectedCategory == nil,
+                                action: { 
+                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                        selectedCategory = nil
+                                    }
                                 }
-                            }
-                        )
-                        
-                        CategoryFilterButton(
-                            title: "租借",
-                            isSelected: selectedCategory == 0,
-                            action: { 
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                    selectedCategory = 0
+                            )
+                            
+                            CategoryFilterButton(
+                                title: "租借",
+                                icon: "cube.box",
+                                isSelected: selectedCategory == 0,
+                                action: { 
+                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                        selectedCategory = 0
+                                    }
                                 }
-                            }
-                        )
-                        
-                        CategoryFilterButton(
-                            title: "幫手",
-                            isSelected: selectedCategory == 1,
-                            action: { 
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                    selectedCategory = 1
+                            )
+                            
+                            CategoryFilterButton(
+                                title: "幫手",
+                                icon: "hand.raised",
+                                isSelected: selectedCategory == 1,
+                                action: { 
+                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                        selectedCategory = 1
+                                    }
                                 }
-                            }
-                        )
-                        
-                        CategoryFilterButton(
-                            title: "物物交換",
-                            isSelected: selectedCategory == 2,
-                            action: { 
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                    selectedCategory = 2
+                            )
+                            
+                            CategoryFilterButton(
+                                title: "物物交換",
+                                icon: "arrow.left.arrow.right",
+                                isSelected: selectedCategory == 2,
+                                action: { 
+                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                                        selectedCategory = 2
+                                    }
                                 }
-                            }
-                        )
+                            )
+                        }
+                        .padding(.horizontal, 20)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 14)
-                }
-                .background(
-                    Color.white
-                        .shadow(color: Color.black.opacity(0.03), radius: 2, x: 0, y: 1)
-                )
-                
-                Divider()
-                
-                // 貼文列表
-                ScrollView {
-                    VStack(spacing: 16) {
+                    .padding(.vertical, 16)
+                    .background(Color(UIColor.systemBackground))
+                    
+                    // 貼文列表
+                    LazyVStack(spacing: 20) {
                         ForEach(filteredListings) { item in
                             ListingCardView(item: item)
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 20)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 24)
                 }
-                .background(Color(hex: "#F8F9FA")) // 極淺灰背景
             }
-            .navigationTitle("搜尋")
+            .background(Color(UIColor.systemGroupedBackground))
+            .navigationTitle("探索")
             .navigationBarTitleDisplayMode(.large)
+            .searchable(
+                text: $searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "搜尋貼文、用戶..."
+            )
         }
     }
 }
@@ -115,26 +115,34 @@ struct HomeView: View {
 // MARK: - 分類篩選按鈕（現代化風格）
 struct CategoryFilterButton: View {
     let title: String
+    let icon: String
     let isSelected: Bool
     let action: () -> Void
     
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
-                .foregroundColor(isSelected ? .white : Color(hex: "#4A4A4A"))
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(isSelected ? Color(hex: "#3CAEA3") : Color(hex: "#F0F0F0"))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(isSelected ? Color(hex: "#3CAEA3") : Color.clear, lineWidth: 1.5)
-                )
+            HStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.system(size: 13, weight: .medium))
+                
+                Text(title)
+                    .font(.system(size: 15, weight: isSelected ? .semibold : .medium))
+            }
+            .foregroundColor(isSelected ? .white : Color.primary)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(
+                Capsule()
+                    .fill(isSelected ? Color(hex: "#3CAEA3") : Color(UIColor.secondarySystemGroupedBackground))
+            )
+            .shadow(
+                color: isSelected ? Color(hex: "#3CAEA3").opacity(0.3) : Color.black.opacity(0.05),
+                radius: isSelected ? 8 : 4,
+                x: 0,
+                y: isSelected ? 4 : 2
+            )
         }
-        .animation(.easeInOut(duration: 0.2), value: isSelected)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
     }
 }
 
@@ -149,87 +157,129 @@ struct ListingCardView: View {
                 Image(uiImage: uiImage)
                     .resizable()
                     .scaledToFill()
-                    .frame(height: 200)
+                    .frame(height: 220)
                     .clipped()
-                    .cornerRadius(16, corners: [.topLeft, .topRight])
             } else {
                 // 預設佔位符
                 ZStack {
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color(hex: "#85D1A0").opacity(0.2)) // 柔和草綠
-                        .frame(height: 200)
+                    LinearGradient(
+                        gradient: Gradient(colors: [
+                            Color(hex: "#3CAEA3").opacity(0.15),
+                            Color(hex: "#85D1A0").opacity(0.1)
+                        ]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    .frame(height: 220)
                     
-                    Image(systemName: categoryIcon(for: item.category))
-                        .font(.system(size: 60))
-                        .foregroundColor(Color(hex: "#85D1A0"))
+                    VStack(spacing: 12) {
+                        Image(systemName: categoryIcon(for: item.category))
+                            .font(.system(size: 50, weight: .light))
+                            .foregroundStyle(
+                                LinearGradient(
+                                    colors: [Color(hex: "#3CAEA3"), Color(hex: "#85D1A0")],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                        
+                        Text(item.categoryName)
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundColor(Color(hex: "#3CAEA3"))
+                    }
                 }
-                .cornerRadius(16, corners: [.topLeft, .topRight])
             }
             
             // 內容區域
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
+                // 狀態標籤（移到頂部）
+                HStack {
+                    StatusBadge(status: item.status)
+                    Spacer()
+                }
+                
                 // 標題
                 Text(item.title)
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.system(size: 20, weight: .semibold))
                     .foregroundColor(.primary)
                     .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 
                 // 描述
                 Text(item.description)
-                    .font(.system(size: 14))
+                    .font(.system(size: 15))
                     .foregroundColor(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
                 
                 // 分類與作者
-                HStack {
-                    Text(item.categoryName)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(Color(hex: "#3CAEA3"))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Color(hex: "#3CAEA3").opacity(0.1))
-                        .cornerRadius(8)
+                HStack(spacing: 8) {
+                    Image(systemName: "person.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundColor(.secondary)
                     
-                    Text("by \(item.authorName)")
-                        .font(.system(size: 12))
-                        .foregroundColor(.gray)
+                    Text(item.authorName)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(.secondary)
                     
                     Spacer()
                 }
                 
                 Divider()
+                    .padding(.vertical, 4)
                 
                 // 價格與狀態
-                HStack {
-                    VStack(alignment: .leading, spacing: 4) {
-                        if item.category == 2 { // 物物交換
-                            Text("交換物品")
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.primary)
-                        } else {
-                            Text("NT$ \(item.price)")
-                                .font(.system(size: 18, weight: .bold))
+                HStack(alignment: .center) {
+                    if item.category == 2 { // 物物交換
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.left.arrow.right")
+                                .font(.system(size: 16, weight: .semibold))
                                 .foregroundColor(Color(hex: "#3CAEA3"))
                             
+                            Text("交換物品")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(Color(hex: "#3CAEA3"))
+                        }
+                    } else {
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                                Text("NT$")
+                                    .font(.system(size: 14, weight: .medium))
+                                    .foregroundColor(Color(hex: "#3CAEA3"))
+                                
+                                Text("\(item.price)")
+                                    .font(.system(size: 24, weight: .bold))
+                                    .foregroundColor(Color(hex: "#3CAEA3"))
+                            }
+                            
                             if let deposit = item.deposit {
-                                Text("押金 NT$ \(deposit)")
-                                    .font(.system(size: 12))
-                                    .foregroundColor(.secondary)
+                                HStack(spacing: 4) {
+                                    Image(systemName: "lock.shield")
+                                        .font(.system(size: 10))
+                                        .foregroundColor(.secondary)
+                                    
+                                    Text("押金 NT$ \(deposit)")
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundColor(.secondary)
+                                }
                             }
                         }
                     }
                     
                     Spacer()
                     
-                    // 狀態標籤
-                    StatusBadge(status: item.status)
+                    // 查看詳情按鈕
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.secondary)
                 }
             }
-            .padding(16)
+            .padding(20)
         }
-        .background(Color.white)
-        .cornerRadius(16)
-        .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
+        .background(Color(UIColor.systemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .shadow(color: Color.black.opacity(0.08), radius: 12, x: 0, y: 4)
+        .shadow(color: Color.black.opacity(0.04), radius: 4, x: 0, y: 2)
     }
     
     // 根據分類返回對應圖示
@@ -248,23 +298,52 @@ struct StatusBadge: View {
     let status: ItemStatus
     
     var body: some View {
-        Text(status.displayName)
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundColor(.white)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(statusColor)
-            .cornerRadius(12)
+        HStack(spacing: 4) {
+            Image(systemName: statusIcon)
+                .font(.system(size: 10, weight: .bold))
+            
+            Text(status.displayName)
+                .font(.system(size: 12, weight: .semibold))
+        }
+        .foregroundColor(statusTextColor)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(
+            Capsule()
+                .fill(statusBackgroundColor)
+        )
     }
     
-    private var statusColor: Color {
+    private var statusIcon: String {
         switch status {
         case .available:
-            return Color(hex: "#85D1A0") // 柔和草綠
+            return "checkmark.circle.fill"
         case .processing:
-            return Color(hex: "#F48B8B") // 珊瑚粉紅
+            return "clock.fill"
         case .completed:
-            return Color.gray
+            return "checkmark.seal.fill"
+        }
+    }
+    
+    private var statusTextColor: Color {
+        switch status {
+        case .available:
+            return Color(hex: "#2D7A5F") // 深綠
+        case .processing:
+            return Color(hex: "#D97757") // 深橘紅
+        case .completed:
+            return Color(UIColor.secondaryLabel)
+        }
+    }
+    
+    private var statusBackgroundColor: Color {
+        switch status {
+        case .available:
+            return Color(hex: "#85D1A0").opacity(0.2) // 柔和草綠
+        case .processing:
+            return Color(hex: "#F48B8B").opacity(0.2) // 珊瑚粉紅
+        case .completed:
+            return Color(UIColor.secondarySystemFill)
         }
     }
 }
@@ -290,32 +369,6 @@ struct RoundedCorner: Shape {
     }
 }
 
-// MARK: - 搜尋列
-struct SearchBar: View {
-    @Binding var text: String
-    
-    var body: some View {
-        HStack {
-            Image(systemName: "magnifyingglass")
-                .foregroundColor(.gray)
-            
-            TextField("搜尋貼文、用戶...", text: $text)
-                .textFieldStyle(PlainTextFieldStyle())
-            
-            if !text.isEmpty {
-                Button(action: {
-                    text = ""
-                }) {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundColor(.gray)
-                }
-            }
-        }
-        .padding(12)
-        .background(Color(hex: "#F0F0F0"))
-        .cornerRadius(12)
-    }
-}
 
 #Preview {
     HomeView()
