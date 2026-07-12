@@ -44,6 +44,7 @@ struct ChatView: View {
             }
             .navigationTitle("聊天")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar(.hidden, for: .tabBar)
             .onAppear {
                 loadConversations()
             }
@@ -161,6 +162,7 @@ struct ChatDetailView: View {
     let conversation: Conversation
     @State private var messageText: String = ""
     @State private var messages: [ChatMessage] = []
+    @FocusState private var isInputFocused: Bool
     
     var body: some View {
         VStack(spacing: 0) {
@@ -183,6 +185,7 @@ struct ChatDetailView: View {
                     .padding(12)
                     .background(Color(hex: "#F0F0F0"))
                     .cornerRadius(20)
+                    .focused($isInputFocused)
                 
                 Button(action: sendMessage) {
                     Image(systemName: "paperplane.fill")
@@ -200,6 +203,7 @@ struct ChatDetailView: View {
         }
         .navigationTitle(conversation.userName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear {
             loadMessages()
         }
