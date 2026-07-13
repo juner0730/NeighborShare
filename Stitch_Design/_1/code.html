@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>NeighborShare - Smart Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "secondary-container": "#fe932c",
+                        "on-primary-container": "#f4fffc",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#40000d",
+                        "primary-container": "#008378",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-fixed": "#00201d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#663500",
+                        "tertiary": "#b80938",
+                        "on-primary-fixed-variant": "#005049",
+                        "primary": "#00685f",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9dadb",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed": "#ffdcc3",
+                        "tertiary-fixed": "#ffdadb",
+                        "outline-variant": "#bcc9c6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#db2e4e",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#191c1d",
+                        "outline": "#6d7a77",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "secondary": "#904d00",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "xl": "80px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "xs": "8px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #F7F8FA;
+            /* iOS Safe Area */
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .coral-pink {
+            color: #FF7F7F;
+        }
+        .bg-coral-pink {
+            background-color: #FF7F7F;
+        }
+        .border-coral-pink {
+            border-color: #FF7F7F;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background flex flex-col h-screen overflow-hidden">
+<!-- Header (TopAppBar) -->
+<header class="bg-surface/80 ios-blur shadow-sm fixed top-0 w-full z-50 pt-[env(safe-area-inset-top)]">
+<div class="flex items-center justify-between px-md h-16 w-full max-w-container-max mx-auto">
+<button class="w-10 h-10 flex items-center justify-center text-primary hover:opacity-80 transition-opacity active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-xs">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">王先生</h1>
+<div class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-caption text-caption font-semibold">信用分 920</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-primary hover:opacity-80 transition-opacity active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">more_horiz</span>
+</button>
+</div>
+<!-- Visual Stepper -->
+<div class="w-full px-md pb-sm pt-xs border-b border-surface-container-highest">
+<div class="flex items-center justify-between max-w-sm mx-auto relative">
+<!-- Connecting Line -->
+<div class="absolute top-3 left-6 right-6 h-[2px] bg-surface-container-high -z-10"></div>
+<div class="absolute top-3 left-6 w-[0%] h-[2px] bg-primary -z-10 transition-all duration-300"></div>
+<!-- Node 1: 待交接 (Active) -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'wght' 700;">handshake</span>
+</div>
+<span class="font-caption text-caption text-primary font-bold">待交接</span>
+</div>
+<!-- Node 2: 使用中 -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="font-caption text-caption font-semibold">2</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">使用中</span>
+</div>
+<!-- Node 3: 待歸還 -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="font-caption text-caption font-semibold">3</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">待歸還</span>
+</div>
+<!-- Node 4: 已結算 -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="font-caption text-caption font-semibold">4</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">已結算</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Chat Feed Canvas -->
+<main class="flex-1 overflow-y-auto px-md pt-[140px] pb-[160px] flex flex-col gap-sm">
+<!-- System Message -->
+<div class="flex justify-center my-2">
+<div class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full flex items-center gap-2 shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-surface-container-highest">
+<span class="font-caption text-caption font-medium">🔒 系統：押金 $500 已預先授權凍結 (Auth-Hold active)</span>
+</div>
+</div>
+<!-- Received Message -->
+<div class="flex items-end gap-2 max-w-[85%]">
+<img class="w-8 h-8 rounded-full object-cover shadow-sm bg-surface-container" data-alt="A candid, high-quality portrait photo of an older Asian man with a warm, friendly smile, representing 'Mr. Wang'. He is outdoors in a bright, modern neighborhood setting, suggesting community trust. The image is brightly lit, focusing on approachability and safety." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZruGSuROLqhLr_9KFx1jvvFBibI0-IPEsG0caRDFVYEmX7drYZsUHKvaLnfcL3vkYaSY5OnEoYcOirxKvvIeY5rFqZyHXM-_wvkhUO0IiQdIEbrsJp8CCNJf2Jzkbwo-lgv7QaOrtnwy0bztBLyHCSlPGSBJDf2JHXB8sJpyAsZ2CeHLJb4k6VslfNJrVr-4QeEkaEdRkNJL0t_R-EJ-lMvRPtA3IZ7RoiKCz4HMVzBzQC98z8rUnbQ"/>
+<div class="bg-surface shadow-[0_2px_8px_rgba(0,0,0,0.05)] rounded-2xl rounded-bl-sm px-4 py-3 border border-surface-container-lowest">
+<p class="font-body-md text-body-md text-on-surface">我已經把鋁梯放在 A 棟管理室了喔！</p>
+<span class="font-caption text-caption text-on-surface-variant mt-1 block opacity-70">14:28</span>
+</div>
+</div>
+<!-- Handoff Card (Digital Receipt) -->
+<div class="flex items-end gap-2 max-w-[90%] mt-2">
+<div class="w-8 h-8"></div> <!-- Spacer for avatar alignment -->
+<div class="bg-surface rounded-[16px] shadow-[0_10px_20px_rgba(0,0,0,0.08)] overflow-hidden border border-surface-container-highest flex flex-col w-full">
+<!-- Header -->
+<div class="bg-primary/5 px-4 py-3 border-b border-surface-container-highest flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">交接紀錄單</p>
+<p class="font-caption text-caption text-primary font-semibold">數位存證 #NS-8924</p>
+</div>
+</div>
+<!-- Content -->
+<div class="p-4 flex gap-4">
+<img class="w-20 h-20 rounded-lg object-cover bg-surface-container border border-surface-container-highest" data-alt="A clear, well-lit photograph of a folded aluminum step ladder leaning against a clean, modern building lobby desk or wall. The setting is bright, suggesting a secure residential management room. The focus is sharp on the ladder, indicating proof of drop-off." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCStWFnsd6uwVCvY076lP6SS1B81sraKZRNHoxKEkAEt80PBk8zHLLpEYEJ-Pc49SfcYeUK_NFn2P7IrfRsRL7qRbRxyMyXVkvMl21ZoNH4sMUnMD6WBMIszQzDY1YtxykQ5Y_KBVpovbOLxXTyxoCD5UBesAU687-On_QjDopPE-S4E8LXSRwKVAhiCN7lQwypIPRdr3vmKQN7NSGPSaK09D7_3xm7nOWOSENrUgvUnpYSq3eOS-2VHw"/>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md font-bold">物品已放置 (Item Dropped Off)</span>
+</div>
+<div class="mt-2 space-y-1">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span class="font-caption text-caption">2026-06-24 14:30</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="font-caption text-caption">A 棟管理室</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="bg-surface-container-lowest px-4 py-2 border-t border-surface-container-highest">
+<p class="font-caption text-caption text-on-surface-variant text-center">雙方確認後將自動解鎖使用權限</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Smart Input Area -->
+<div class="fixed bottom-0 w-full bg-surface/90 ios-blur shadow-[0_-2px_10px_rgba(0,0,0,0.05)] pb-[env(safe-area-inset-bottom)] z-50">
+<!-- Smart Chips -->
+<div class="flex gap-2 px-md py-3 overflow-x-auto hide-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low border border-surface-container-highest text-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform">
+                我現在去拿
+            </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low border border-surface-container-highest text-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform">
+                物品確認無誤
+            </button>
+</div>
+<!-- Input Row -->
+<div class="flex items-end gap-3 px-md pb-4 pt-1">
+<button class="flex items-center justify-center gap-1 px-4 py-3 h-[48px] rounded-xl bg-coral-pink text-white font-label-md text-label-md font-bold shadow-[0_4px_12px_rgba(255,127,127,0.3)] active:scale-95 transition-transform whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+                智能交接
+            </button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-low border border-surface-container-highest rounded-xl px-4 py-3 h-[48px] font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm" placeholder="輸入訊息..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-primary opacity-50 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

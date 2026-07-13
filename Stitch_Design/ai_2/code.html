@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI Handoff Camera - NeighborShare</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#fe932c",
+                        "surface-tint": "#006a61",
+                        "outline": "#6d7a77",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#b80938",
+                        "on-tertiary-fixed": "#40000d",
+                        "primary-container": "#008378",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9dadb",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "inverse-primary": "#6bd8cb",
+                        "secondary": "#904d00",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "secondary-fixed": "#ffdcc3",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#663500",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed": "#ffdadb",
+                        "primary-fixed": "#89f5e7",
+                        "on-background": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary-container": "#db2e4e",
+                        "primary": "#00685f",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "caption": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "body-md": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "body-lg": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "headline-xl": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "headline-md": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "label-md": ["Inter", "SF Pro Rounded", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "SF Pro Rounded", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #000;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .glass-panel {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ar-bounding-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 60%;
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(0, 104, 95, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .ar-bounding-box::before, .ar-bounding-box::after,
+        .ar-bounding-box-inner::before, .ar-bounding-box-inner::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: #89f5e7;
+            border-style: solid;
+        }
+
+        .ar-bounding-box::before { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 16px; }
+        .ar-bounding-box::after { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 16px; }
+        .ar-bounding-box-inner { position: absolute; inset: 0; }
+        .ar-bounding-box-inner::before { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 16px; }
+        .ar-bounding-box-inner::after { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 16px; }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .pulse-effect {
+            animation: pulse-ring 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .camera-bg {
+            position: fixed;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-white h-screen w-full relative font-sans">
+<!-- Simulated Live Camera View Background -->
+<div class="camera-bg" data-alt="A first-person viewpoint of a folded aluminum stepladder sitting on a clean, modern urban pavement. The lighting is bright, soft natural daylight, emphasizing the metallic texture of the ladder. Warm minimalist aesthetic, high-resolution photography, immersive AR context." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5hYsIfm9XxmPeA1O8zluu3uCksjFkE6p8-q6_x9SMlj-2H_CzI3HdHNnCQLGzsk2HHaOpapvZ76hC4evPnWy-gyQgRTm9yCXe1JIkXpHSEgO5EbgaIvci9QPWrtM0y5pF6Eq2nl2LBKi1GXmERIZDCDpu6RJAhbB6YBYb1udO_8JkGYdufno1WuclgNMDcFjcfHmVwK0pWATOxjoR_XjIhJA8hnBi2yX5sYmIgv4kNtwwY8X1XVaC3Q')"></div>
+<!-- Top Navigation Overlay -->
+<div class="absolute top-0 left-0 w-full pt-12 px-4 pb-4 flex justify-between items-start z-20">
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">close</span>
+</button>
+<div class="glass-panel px-4 py-2 rounded-full flex flex-col items-center">
+<span class="font-label-md text-label-md text-primary-fixed">正在進行智能交接</span>
+<span class="font-body-md text-body-md font-medium">萬用折疊鋁梯</span>
+</div>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 0;">bolt</span>
+</button>
+</div>
+<!-- AR Viewfinder Area -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- Bounding Box -->
+<div class="ar-bounding-box bg-primary/10">
+<div class="ar-bounding-box-inner"></div>
+<!-- Floating AI Tag -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 glass-panel px-3 py-1.5 rounded-full flex items-center gap-2 whitespace-nowrap shadow-lg border border-primary-fixed/30">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md text-white">辨識中: 鋁製梯子 (98%)</span>
+<!-- Verified Checkmark Pulse -->
+<div class="relative ml-1 w-5 h-5 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary-fixed rounded-full pulse-effect"></div>
+<span class="material-symbols-outlined text-primary-fixed text-[14px] relative z-10" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Picture-in-Picture Reference Card -->
+<div class="absolute bottom-40 left-4 z-20">
+<div class="glass-panel rounded-xl overflow-hidden w-24 h-32 shadow-2xl relative border-2 border-white/20">
+<img class="w-full h-full object-cover opacity-90" data-alt="A clean, professional listing photo of an aluminum folding ladder standing open against a white studio background. Soft, even lighting, high contrast, warm minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLk3C1iCtmNnsD0aBlm2SrvsJuQG4Dk14EyP7CvmEN_UgQ_lh903Ewfc8LFRuM41Qgl14-6DE2bwVnpd56JZzFEuCbG7wH-BkuTOurP_kcs256re38YkssJ90mYx-qZaYOBhhSyThe38ierePjPNoWIDPde_ARADODsxdR6539M5w4XzzRcHScysHXdiMyuiQmbC-zPOLCm1LHiQCePDS46nWC-z68D9_RgW7a8DA2r73wd-aKoxeZ2Q"/>
+<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-2">
+<p class="font-caption text-caption text-white/90 text-center drop-shadow-md">原始發佈照片</p>
+</div>
+</div>
+</div>
+<!-- Bottom Controls -->
+<div class="absolute bottom-0 left-0 w-full pb-10 pt-6 px-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-20 flex flex-col items-center">
+<!-- AI Assistant Message -->
+<div class="mb-6 glass-panel px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-body-md text-body-md text-white/90">請對準物品主體，AI 正在比對磨損程度...</span>
+</div>
+<!-- Capture Modes -->
+<div class="flex gap-6 mb-6">
+<button class="font-label-md text-label-md text-primary-fixed font-bold tracking-wider relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-primary-fixed after:rounded-full">
+                外觀檢查
+            </button>
+<button class="font-label-md text-label-md text-white/50 tracking-wider">
+                功能測試
+            </button>
+</div>
+<!-- Shutter Button Area -->
+<div class="relative w-full flex justify-center items-center h-24">
+<!-- Shutter Button -->
+<button class="w-20 h-20 rounded-full border-4 border-white flex items-center justify-center p-1 active:scale-95 transition-transform group">
+<div class="w-full h-full rounded-full bg-primary group-active:bg-primary-container transition-colors shadow-[0_0_15px_rgba(0,104,95,0.5)]"></div>
+</button>
+<!-- Secondary Action (Gallery/Review) -->
+<button class="absolute right-8 w-12 h-12 rounded-full glass-panel flex items-center justify-center active:scale-95 transition-transform border border-white/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 0;">photo_library</span>
+</button>
+</div>
+</div>
+</body></html>

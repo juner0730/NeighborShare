@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>NeighborShare - 鄰寶</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter (as per config) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from instructions -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#bcc9c6",
+                        "on-primary-container": "#f4fffc",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#db2e4e",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "inverse-primary": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary": "#00685f",
+                        "on-surface-variant": "#3d4947",
+                        "primary-container": "#008378",
+                        "on-tertiary-fixed": "#40000d",
+                        "tertiary": "#b80938",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary": "#904d00",
+                        "surface": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdadb",
+                        "outline": "#6d7a77",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fe932c",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#006a61",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#89f5e7",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "on-surface": "#191c1d",
+                        "on-secondary-container": "#663500",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "lg": "48px",
+                        "container-max": "1280px",
+                        "xl": "80px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Hide scrollbar for horizontal scrolling elements */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-bright text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 w-full z-40 bg-surface shadow-md dark:bg-surface-container-high dark:bg-surface-dim transition-colors">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-container-max mx-auto">
+<!-- Leading / Brand -->
+<div class="flex items-center gap-2 font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<h1>遠見社區 B棟</h1>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-xs">
+<button class="p-2 rounded-full text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform flex items-center justify-center relative">
+<span class="material-symbols-outlined">notifications</span>
+<!-- Coral Pink Dot (using tertiary color from config to match high-energy/alert) -->
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary-container rounded-full border border-surface"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-[80px] pb-[100px] px-sm md:px-gutter max-w-container-max mx-auto w-full flex flex-col gap-sm">
+<!-- AI Broadcast Banner -->
+<section class="w-full relative overflow-hidden rounded-xl bg-gradient-to-r from-primary-container/20 to-surface-tint/10 shadow-[0px_2px_8px_rgba(0,0,0,0.05)] border border-primary-fixed/30 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<div class="flex-shrink-0 w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">campaign</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">🚨 社區急件：今晚急需通馬桶工具</p>
+<p class="font-caption text-caption text-primary-container mt-0.5">(3人尋找中)</p>
+</div>
+</div>
+<button class="flex-shrink-0 bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 transition-opacity active:scale-95 shadow-[0px_2px_8px_rgba(0,0,0,0.05)] whitespace-nowrap">
+                我有，立即上架
+            </button>
+</section>
+<!-- Filter Chips -->
+<section class="w-full overflow-x-auto no-scrollbar py-2">
+<div class="flex items-center gap-2 w-max">
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors border border-transparent shadow-[0px_2px_8px_rgba(0,0,0,0.02)]">
+                    全部 (All)
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-[0px_2px_8px_rgba(0,0,0,0.05)] transition-colors border border-transparent flex items-center gap-1">
+                    📦 借物品
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors border border-transparent shadow-[0px_2px_8px_rgba(0,0,0,0.02)]">
+                    🤝 找幫手
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors border border-transparent shadow-[0px_2px_8px_rgba(0,0,0,0.02)]">
+                    ♻️ 交換
+                </button>
+</div>
+</section>
+<!-- Main Feed (2-Column Masonry) -->
+<section class="columns-2 gap-sm w-full mt-2">
+<!-- Card 1: Aluminum Ladder -->
+<article class="break-inside-avoid mb-sm bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_10px_20px_rgba(0,0,0,0.08)] flex flex-col group cursor-pointer hover:shadow-lg transition-shadow duration-300">
+<div class="relative w-full aspect-square bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality, professional photograph of a clean, sturdy aluminum folding ladder leaning against a neutral, softly lit wall in a modern, warm minimalist home interior. The lighting is bright and inviting, emphasizing a sense of trust and utility for a community sharing app. Soft shadows, natural daylight coming from a nearby window, clean background, sharp focus on the ladder." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs3c8KqqfOwPawDXUVT7kMZqwAwdnxJsBFmhSyRC-2dDyPQ24UC2yHwEAhTJVMCSUXP7gfn3ZVZ50_UcpPPiJ0jA3lNHXI_lUpN9EUAD5P3XvtzXxQSIK17jhwFeHo9X-y1eTyMZiuZn4SQ4jRGou9Lhi9I0I-lEHkVsKeoCffpSf58SwrHOp-miHGjv9quK2AtTxV4G6q540AjMVBEmjYRFDoSmHrnC1N6-dnFVWfH6TEo3_ed3CcYw"/>
+<div class="absolute top-2 left-2 bg-surface/90 backdrop-blur-sm px-2 py-1 rounded-md font-caption text-caption text-on-surface shadow-sm border border-surface-variant/50">
+                        同棟
+                    </div>
+</div>
+<div class="p-3 flex flex-col gap-1">
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-1">萬用折疊鋁梯</h3>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">$50<span class="text-caption font-normal text-on-surface-variant">/天</span></span>
+</div>
+<div class="mt-1 flex items-center gap-1 text-primary-container bg-primary-container/10 px-2 py-1 rounded-md w-fit">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-caption text-caption">押金授權 $500</span>
+</div>
+</div>
+</article>
+<!-- Card 2: Dog Walking -->
+<article class="break-inside-avoid mb-sm bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_10px_20px_rgba(0,0,0,0.08)] flex flex-col group cursor-pointer hover:shadow-lg transition-shadow duration-300">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A candid, heartwarming photograph of a happy, well-groomed Golden Retriever panting softly while sitting on a clean sidewalk in a bright, sunny neighborhood. The image exudes a sense of community warmth, trust, and neighborly connection. Shot in a warm minimalist style with soft, natural lighting, shallow depth of field blurring the pleasant background, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6tOhhwhZZUqtgt-B6_inoMSMkNkXD6PAdAA42zYPE8CKTTj5xNOzzRDjFzpKKuiwb0Zlvx7AqpcYNMhsIZ3-QIplw7JvG3m5W3Az4f4Ao5blsMm2NCevvq95jdHGmOpzSgWBVXEuMjLRAKhGpKUVHRY3VuUTsVWh6yGSydnx9eg7nX6pOWivaObvA2XZ0UTt2TUtGhFsT30EJb6dFjpwibkr7n7vplxtV6WQgwlBxqxNK854BI_-i4A"/>
+<div class="absolute top-2 left-2 bg-secondary-fixed/90 backdrop-blur-sm px-2 py-1 rounded-md font-caption text-caption text-on-secondary-fixed shadow-sm border border-secondary-fixed-dim/50 flex items-center gap-1">
+                        ✨ AI 推薦
+                    </div>
+</div>
+<div class="p-3 flex flex-col gap-1">
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-1">週末代遛狗</h3>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">$200<span class="text-caption font-normal text-on-surface-variant">/次</span></span>
+</div>
+</div>
+</article>
+<!-- Card 3: Nintendo Switch -->
+<article class="break-inside-avoid mb-sm bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_10px_20px_rgba(0,0,0,0.08)] flex flex-col group cursor-pointer hover:shadow-lg transition-shadow duration-300">
+<div class="relative w-full aspect-video bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, bright lifestyle photograph of a Nintendo Switch console with neon red and blue Joy-Cons resting on a light-colored wooden coffee table in a modern, tidy living room. The scene is shot from a slightly high angle with soft, diffused natural light, conveying a sense of casual entertainment and trustworthiness for a local lending platform. Warm minimal aesthetic, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRCoUmKw3bLszLczu8ar17pZ2W9EgQFDoHMWbUq33m8clMUdgXKa3FBjk-tKIrIkhbKNC3PhFoPgerv6RuOgjlw_5DwQDC65BpOic9o2pVeUzjoDz1hCyxVnkKicwUfIKRzx_IcbWPakXRp_12qCLQPvcRaGdNkrJPnwrWJGNZQYqtao1NvYVjY_Ij5ykhjrf_6x5g_odXapPgBI9IMv1MXRtRVL4nQUfngGXC4ftJgb463_g9bs8xpQ"/>
+<div class="absolute top-2 left-2 bg-surface/90 backdrop-blur-sm px-2 py-1 rounded-md font-caption text-caption text-on-surface shadow-sm border border-surface-variant/50">
+                        A棟
+                    </div>
+</div>
+<div class="p-3 flex flex-col gap-1">
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-1">Switch + 瑪利歐派對</h3>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">$100<span class="text-caption font-normal text-on-surface-variant">/天</span></span>
+</div>
+<div class="mt-1 flex items-center gap-1 text-primary-container bg-primary-container/10 px-2 py-1 rounded-md w-fit">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-caption text-caption">押金授權 $1000</span>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (from JSON) -->
+<nav class="fixed bottom-0 w-full rounded-t-xl shadow-lg dark:bg-surface-container-highest bg-surface dark:bg-surface-dim z-50">
+<!-- Safe area padding for mobile -->
+<div class="flex justify-around items-center px-4 py-2 pb-safe mb-2">
+<!-- Discovery (Active) -->
+<button class="hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest active:scale-90 transition-transform duration-200 flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-container/10 rounded-xl p-2 min-w-[64px]">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-md text-label-md text-[10px] mt-1 leading-tight">Discovery</span>
+</button>
+<!-- Square (Inactive) -->
+<button class="hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest active:scale-90 transition-transform duration-200 flex flex-col items-center justify-center text-outline dark:text-outline-variant p-2 min-w-[64px]">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+<span class="font-label-md text-label-md text-[10px] mt-1 leading-tight font-normal">Square</span>
+</button>
+<!-- Post (Inactive, styling as a slightly prominent action per standard patterns, but adhering to inactive style) -->
+<button class="hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest active:scale-90 transition-transform duration-200 flex flex-col items-center justify-center text-outline dark:text-outline-variant p-2 min-w-[64px]">
+<span class="material-symbols-outlined text-[24px]">add_circle</span>
+<span class="font-label-md text-label-md text-[10px] mt-1 leading-tight font-normal">Post</span>
+</button>
+<!-- Chat (Inactive) -->
+<button class="hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest active:scale-90 transition-transform duration-200 flex flex-col items-center justify-center text-outline dark:text-outline-variant p-2 min-w-[64px]">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="font-label-md text-label-md text-[10px] mt-1 leading-tight font-normal">Chat</span>
+</button>
+<!-- Profile (Inactive) -->
+<button class="hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest active:scale-90 transition-transform duration-200 flex flex-col items-center justify-center text-outline dark:text-outline-variant p-2 min-w-[64px]">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label-md text-label-md text-[10px] mt-1 leading-tight font-normal">Profile</span>
+</button>
+</div>
+</nav>
+<!-- Support for safe area bottom spacing on iOS -->
+<style>
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+        }
+    </style>
+</body></html>

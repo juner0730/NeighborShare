@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neighborly - AI Smart Recognition Complete</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#663500",
+                        "primary": "#00685f",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f5",
+                        "surface": "#f8f9fa",
+                        "surface-tint": "#006a61",
+                        "on-background": "#191c1d",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-container": "#fe932c",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#b80938",
+                        "outline": "#6d7a77",
+                        "background": "#f8f9fa",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#2f1500",
+                        "tertiary-container": "#db2e4e",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#89f5e7",
+                        "secondary": "#904d00",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "tertiary-fixed": "#ffdadb",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-primary": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed": "#ffdcc3",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-primary-container": "#f4fffc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"]
+                    },
+                    "fontSize": {
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    },
+                    "boxShadow": {
+                        'level-1': '0px 2px 8px rgba(0, 0, 0, 0.05)',
+                        'level-2': '0px 10px 20px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f5; /* surface-container-low fallback */
+        }
+        
+        /* Shimmer effect for editable field */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+        
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--tw-colors-primary) 0%, #6bd8cb 50%, var(--tw-colors-primary) 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Modal slide up animation */
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface h-screen w-screen overflow-hidden flex flex-col relative">
+<!-- Blurred Background (Simulating underlying app screen) -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center filter blur-sm opacity-60 z-0" data-alt="A softly blurred, out-of-focus background showing a community neighborhood app interface in light mode. Gentle teal and white colors dominate, with indistinct shapes suggesting cards and images of people and houses. Warm minimalist aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVCKqkQqf5LdEsRP1LlyVcyNjgw-jGUpiP7Q0vCsfwD5hiT382QJG7-WBKm3QLYNR3QaDmsgcKEWQ2jReLP8eAuuyQ7fQO9HxrNhOWdrG84v0AH789AxYIpueVVciOPSuyObp1kgRcSQqJry09NK9dkKBOHfI59FdihGC1F8VB_085k_2VkGgVTjEC_DsRE78iRMB5GHdd84i7zT62mokkIPnHHXdk7uh0SKd8zyWwZlpZL0R_hZtUpQ')"></div>
+<!-- Semi-transparent overlay -->
+<div class="absolute inset-0 w-full h-full bg-on-surface/20 z-10"></div>
+<!-- Bottom Sheet Modal -->
+<div class="absolute bottom-0 w-full max-w-container-max mx-auto md:w-[480px] md:left-1/2 md:-translate-x-1/2 bg-surface-container-lowest rounded-t-3xl shadow-level-2 z-20 flex flex-col animate-slide-up pb-8">
+<!-- Drag Indicator -->
+<div class="w-full flex justify-center pt-4 pb-2">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<!-- Header -->
+<div class="px-md pb-md pt-xs flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-headline-md text-headline-md text-on-surface text-center">AI 智能辨識完成</h2>
+</div>
+<!-- Scrollable Content Area -->
+<div class="px-md flex flex-col gap-md overflow-y-auto max-h-[530px]">
+<!-- Item Preview Card -->
+<div class="bg-surface rounded-2xl p-sm flex gap-sm shadow-level-1 items-center border border-surface-variant">
+<!-- Thumbnail -->
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean, well-lit, close-up product photo of a folded aluminum step ladder against a white background. The ladder looks sturdy and new. High-quality lighting typical of an e-commerce or inventory app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL_tffaOhWLCsdf1BYyrYoi_DBZQ5oXWUnECq6lEy6ikOKdEg7Svf7W4Xpwu_sZqB3a3GLJBjYsTDmN27GlFmxFA1dRnjqJ_ox9dtZGMSmVgbki4rKC20tlKFMmPON7vlnJ5GkWZNKblkNzThieDRmUEHUEArRkbU63w0CdT3uK8iIZThFnSpiOiXvuTBE20RICyh09lryNfA7-LtfZhjTdfx5JP6pdsFU8oFw6o7dro7O1YJnu3nM4w"/>
+<!-- AI Badge -->
+<div class="absolute bottom-1 right-1 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded flex items-center gap-1 shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-[10px] text-primary" style="font-variation-settings: 'FILL' 1;">memory</span>
+<span class="font-caption text-caption text-primary font-bold">AI Scanned</span>
+</div>
+</div>
+<!-- Details -->
+<div class="flex flex-col flex-1 justify-center gap-1">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold line-clamp-2">6步鋁製折疊梯</h3>
+<div class="inline-flex mt-1">
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-md text-label-md">居家修繕</span>
+</div>
+</div>
+</div>
+<!-- Financial Section Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-md flex flex-col gap-sm shadow-level-2 border border-surface-variant relative overflow-hidden">
+<!-- Decorative subtle gradient bg -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<!-- Field 1: Suggested Rent -->
+<div class="flex justify-between items-center py-2 border-b border-surface-variant/50">
+<label class="font-body-md text-body-md text-on-surface-variant">AI 建議日租金</label>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold shimmer-text">$50 TWD</span>
+<button class="w-8 h-8 rounded-full hover:bg-surface-variant flex items-center justify-center transition-colors text-primary">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+</div>
+<!-- Field 2: Deposit -->
+<div class="flex justify-between items-center py-2">
+<label class="font-body-md text-body-md text-on-surface-variant">預先授權押金</label>
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">$500 TWD</span>
+</div>
+<!-- Caption -->
+<div class="flex items-start gap-2 mt-2 bg-surface p-3 rounded-lg">
+<span class="material-symbols-outlined text-outline text-base shrink-0 mt-0.5">info</span>
+<p class="font-caption text-caption text-outline">交易期間將暫時凍結信用卡額度，不直接扣款</p>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-md pt-md mt-auto">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-4 px-md rounded-xl shadow-level-2 transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="text-[16px]">確認並發布</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

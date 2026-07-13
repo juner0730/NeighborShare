@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="antialiased" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile &amp; Trust Score - NeighborShare</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Inter Font (Approximating SF Pro Rounded per style guidance/system limitations) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#f3f4f5",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#3d4947",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#f4fffc",
+                        "surface-tint": "#006a61",
+                        "primary-fixed": "#89f5e7",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-bright": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#db2e4e",
+                        "secondary-container": "#fe932c",
+                        "outline": "#6d7a77",
+                        "primary-container": "#008378",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-secondary-container": "#663500",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-high": "#e7e8e9",
+                        "surface": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "tertiary": "#b80938",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "secondary": "#904d00",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-background": "#191c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "primary": "#00685f"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "md": "24px",
+                        "lg": "48px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "xl": "80px"
+                    },
+                    fontFamily: {
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            background-color: #F7F8FA; /* Using requested background, close to surface */
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .neumorphic-pill {
+            background: #ffffff;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.03), -4px -4px 10px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        /* Gauge Animation */
+        @keyframes stroke-fill {
+            0% { stroke-dasharray: 0, 100; }
+            100% { stroke-dasharray: 92, 100; }
+        }
+        
+        .gauge-circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+        
+        .gauge-bg {
+            stroke: #e1e3e4;
+        }
+        
+        .gauge-fill {
+            stroke: url(#tealGoldGradient);
+            stroke-dasharray: 92, 100;
+            animation: stroke-fill 1.5s ease-out forwards;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background pb-[100px] md:pb-0 min-h-screen">
+<!-- Desktop: TopAppBar -->
+<div class="hidden md:flex items-center justify-between px-sm py-xs w-full top-0 bg-surface shadow-md z-50 sticky">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:opacity-80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">NeighborShare</h1>
+</div>
+<!-- Desktop Nav Links -->
+<nav class="flex gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80" href="#">Lend</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80" href="#">Requests</a>
+<a class="font-label-md text-label-md text-primary font-bold" href="#">Profile</a>
+</nav>
+<button class="p-2 hover:opacity-80 active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto px-4 md:px-gutter mt-6 md:mt-lg mb-xl space-y-lg">
+<!-- Grid Layout for Desktop -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-gutter">
+<!-- Left Column / Top Section on Mobile -->
+<div class="col-span-1 md:col-span-5 space-y-6">
+<!-- Header / Profile Info -->
+<div class="flex items-center gap-4 p-sm rounded-xl glass-card">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm border-2 border-white" data-alt="A high-quality, professional headshot of a friendly young Asian man smiling warmly in a well-lit, minimalist outdoor setting. The lighting is soft and natural, emphasizing a trustworthy and approachable demeanor. Warm minimalist aesthetic with bright, airy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuhjhttE9kr7yREciBYWPZ5SibzYhYkI0-ef3gh_jnz52J8E-pqkxjNchhb_QzGBKx6QoLQDNO35iJ34E9Pn80KEy8gR7Fa6bXTSIVWoAxuDc8OoFfSIA_JRSg3Tc2dFm_YZjn9hEXgCK3ebh7XTmsZkVLVbatjpZNIbuwqLq2E-yWZH4woiQrl9ZnrShUQrLUAhra29bQMRkBUUU8Ai5jcOC9mB5AT-ANE1P0dU2LdBMilJaMB-LAgg"/>
+<div>
+<h2 class="font-headline-md text-headline-md">David (王大明)</h2>
+<div class="flex items-center text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px] mr-1">location_on</span>
+<span class="font-body-md text-body-md">遠見社區 A棟</span>
+</div>
+</div>
+</div>
+<!-- AI Trust Engine Gauge -->
+<div class="p-6 rounded-[24px] glass-card flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary opacity-50">verified_user</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-6 uppercase tracking-wider">AI Trust Score</h3>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<defs>
+<lineargradient id="tealGoldGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#008378"></stop> <!-- primary-container -->
+<stop offset="100%" stop-color="#fe932c"></stop> <!-- secondary-container -->
+</lineargradient>
+</defs>
+<path class="gauge-circle gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<path class="gauge-circle gauge-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+</svg>
+<div class="absolute flex flex-col items-center text-center">
+<span class="font-headline-xl text-[56px] font-bold text-on-surface leading-none mb-1">920</span>
+<span class="font-label-md text-label-md text-primary-container px-3 py-1 bg-primary-fixed rounded-full inline-block mt-2 font-bold shadow-sm">
+                                卓越鄰居
+                            </span>
+<span class="font-caption text-caption text-on-surface-variant mt-1">Excellent Neighbor</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column / Bottom Section on Mobile -->
+<div class="col-span-1 md:col-span-7 space-y-6 flex flex-col">
+<!-- Stats Pills -->
+<div class="flex flex-wrap gap-3">
+<div class="neumorphic-pill px-4 py-3 rounded-full flex items-center gap-2 flex-1 min-w-[140px] justify-center">
+<span class="text-lg">✅</span>
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">100% 按時歸還</span>
+</div>
+<div class="neumorphic-pill px-4 py-3 rounded-full flex items-center gap-2 flex-1 min-w-[140px] justify-center">
+<span class="text-lg">🌟</span>
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">4.9 平均評價</span>
+</div>
+<div class="neumorphic-pill px-4 py-3 rounded-full flex items-center gap-2 flex-1 min-w-[140px] justify-center">
+<span class="text-lg">🤝</span>
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">45 次成功交換</span>
+</div>
+</div>
+<!-- Privileges Section (Bento style) -->
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 mt-2">你的信用特權</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="p-sm rounded-[20px] bg-gradient-to-br from-white to-[#f4fffc] border border-primary-fixed shadow-md relative overflow-hidden group hover:shadow-lg transition-all">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-fixed rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500 blur-xl"></div>
+<div class="flex items-start justify-between mb-3 relative z-10">
+<div class="p-2 bg-primary-container rounded-lg text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<span class="font-caption text-caption text-primary px-2 py-1 bg-primary-fixed-dim bg-opacity-20 rounded-full">Level 4</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold relative z-10">免押金特權</h4>
+<p class="font-caption text-caption text-on-surface-variant mt-1 mb-2 relative z-10">Zero Deposit</p>
+<p class="font-body-md text-[14px] leading-snug text-on-surface-variant relative z-10">
+                                因信用卓越，租借 $5,000 以下物品無需預先授權額度。
+                            </p>
+</div>
+<!-- Card 2 -->
+<div class="p-sm rounded-[20px] bg-gradient-to-br from-white to-[#fff9f2] border border-secondary-fixed shadow-md relative overflow-hidden group hover:shadow-lg transition-all">
+<div class="absolute -left-4 -bottom-4 w-24 h-24 bg-secondary-fixed rounded-full opacity-30 group-hover:scale-150 transition-transform duration-500 blur-xl"></div>
+<div class="flex items-start justify-between mb-3 relative z-10">
+<div class="p-2 bg-secondary-container rounded-lg text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_offer</span>
+</div>
+<span class="font-caption text-caption text-secondary px-2 py-1 bg-secondary-fixed-dim bg-opacity-20 rounded-full">Level 3+</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold relative z-10">手續費 8 折</h4>
+<p class="font-caption text-caption text-on-surface-variant mt-1 mb-2 relative z-10">20% Off Fees</p>
+<p class="font-body-md text-[14px] leading-snug text-on-surface-variant relative z-10">
+                                所有平台手續費自動享有 20% 減免優惠。
+                            </p>
+</div>
+</div>
+</div>
+<!-- Recent Activity List -->
+<div class="bg-surface rounded-xl p-sm shadow-[0px_2px_8px_rgba(0,0,0,0.05)] border border-surface-container-high mt-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wide text-xs">Recent Trust Activity</h3>
+<div class="space-y-4">
+<!-- Activity Item 1 -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-variant last:border-0 last:pb-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">assignment_return</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">歸還 萬用鋁梯</p>
+<p class="font-caption text-caption text-on-surface-variant">2 days ago</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-[#008378] bg-[#f4fffc] px-2 py-1 rounded-md font-bold">+5 分</span>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-variant last:border-0 last:pb-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">add_box</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">上架 Switch 遊戲機</p>
+<p class="font-caption text-caption text-on-surface-variant">1 week ago</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-[#008378] bg-[#f4fffc] px-2 py-1 rounded-md font-bold">+2 分</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile: BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-6 bg-surface-container-lowest shadow-[0px_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200 w-16 h-14 rounded-lg">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-caption text-caption">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200 w-16 h-14 rounded-lg">
+<span class="material-symbols-outlined mb-1">handyman</span>
+<span class="font-caption text-caption">Lend</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200 w-16 h-14 rounded-lg">
+<span class="material-symbols-outlined mb-1">chat_bubble</span>
+<span class="font-caption text-caption">Requests</span>
+</button>
+<!-- Active State -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+</body></html>
