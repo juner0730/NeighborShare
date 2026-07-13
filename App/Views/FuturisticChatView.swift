@@ -401,20 +401,6 @@ struct QuickReplyChip: View {
     }
 }
 
-// MARK: - Chat Message Model
-struct ChatMessage: Identifiable {
-    let id: UUID
-    let text: String
-    let isFromCurrentUser: Bool
-    let timestamp: Date
-    let type: MessageType
-    
-    enum MessageType {
-        case text
-        case system
-        case handoff
-    }
-}
 
 #Preview {
     FuturisticChatView()

@@ -219,14 +219,6 @@ struct ChatDetailView: View {
     }
 }
 
-// MARK: - 訊息模型
-struct ChatMessage: Identifiable {
-    let id: UUID
-    let text: String
-    let isFromCurrentUser: Bool
-    let timestamp: Date
-    let senderId: String
-}
 
 // MARK: - 聊天氣泡
 struct ChatBubble: View {
